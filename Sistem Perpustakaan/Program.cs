@@ -1,11 +1,11 @@
-﻿class Item
+class Item
 {
     public string judul { get; set; }
     public int tahun {  get; set; }
 
     public virtual void Deskripsi()
     {
-        Console.WriteLine($"buku dengan judul {judul}, diterbitkan pada tahun {tahun}.");
+        Console.WriteLine($"buku dengan judul {judul}, Diterbitkan pada tahun {tahun}.");
     }
 
     public void InfoItem()
@@ -36,12 +36,12 @@ class Majalah : Item
 
     public void Infoedisi()
     {
-        Console.WriteLine($"Buku dengan Judul {judul}, diterbitkan pada tahun {tahun}, edisi ke- {edisi}");
+        Console.WriteLine($"Majalah dengan Judul {judul}, diterbitkan pada tahun {tahun}, edisi ke-{edisi}");
     }
 
     public override void Deskripsi()
     {
-        Console.WriteLine($"Judul Majalah yaitu: {judul}, keluaran Tahun: {tahun}, edisi ke-{edisi}");
+        Console.WriteLine($"Judul majalah ini adalah {judul}, Terbitan Tahun {tahun}, edisi ke-{edisi}");
     }
 
 }
@@ -50,12 +50,12 @@ class Novel : Buku
 {
     public void BacaSinopsis()
     {
-        Console.WriteLine($"Sinopsis Novel dengan judul : {judul}, Karya milik {penulis}");
+        Console.WriteLine($"Sinopsis Novel judul : Novel {judul}, Karya milik {penulis} menceritakan tentang seorang bapak bapak....");
     }
 
     public override void Deskripsi()
     {
-        Console.WriteLine($"Judul Novel yaitu: {judul}, keluaran Tahun: {tahun}, ditulis oleh: {penulis}");
+        Console.WriteLine($"judul Novel ini adalah {judul}, Terbitan Tahun {tahun}, Ditulis oleh {penulis}");
     }
 }
 
@@ -63,7 +63,7 @@ class Komik : Buku
 {
     public void TampilkanIlustrasi()
     {
-        Console.WriteLine($"Ilustrasi Komik Judulnya {judul}, karya milik {penulis}");
+        Console.WriteLine($"Menampilkan ilustrasi Komik {judul}...");
     }
 
     public override void Deskripsi()
@@ -76,11 +76,11 @@ class MajalahAnak : Majalah
 {
     public void KategoriAnak()
     {
-        Console.WriteLine($"ini adalah majalah anak dengan{judul} edisi ke-{edisi} termasuk majalah anak dengan minimal 18 tahun ke atas");
+        Console.WriteLine($"ini adalah majalah anak dengan judul {judul} edisi ke-{edisi} termasuk majalah anak dengan minimal 18 tahun ke atas");
     }
     public override void Deskripsi()
     {
-        Console.WriteLine($"Judul Majalah Anak: {judul}, Tahun: {tahun}, edisi {edisi}");
+        Console.WriteLine($"judul Majalah Anak ini adalah {judul}, Terbitan Tahun {tahun}, edisi ke-{edisi}.");
     }
 }
 
@@ -88,11 +88,11 @@ class MajalahTeknologi : Majalah
 {
     public void TopikTeknologi()
     {
-        Console.WriteLine($"");
+        Console.WriteLine($"Menampilkan Topik Majalah {judul}...");
     }
     public override void Deskripsi()
     {
-        Console.WriteLine($"Judul Majalah Teknologi yaitu: {judul}, keluaran Tahun: {tahun}, edisi ke-{edisi}");
+        Console.WriteLine($"Judul Majalah Teknologi ini adalah {judul}, Terbitan Tahun {tahun}, edisi ke-{edisi}");
     }
 }
 
@@ -103,7 +103,7 @@ class Perpustakaan
     public void TambahItem(Item item)
     {
         Perpus.Add(item);
-        Console.WriteLine($"Item {item.judul} telah ditambahkan :D");
+        Console.WriteLine($"Item {item.judul} telah ditambahkan");
     }
 
     public void DaftarItem()
@@ -154,10 +154,6 @@ class Program
         perpus.TambahItem(MA);
         perpus.TambahItem(MT);
 
-        Console.WriteLine();
-
-        perpus.DaftarItem();
-        
         Console.WriteLine();
 
         List<Item> items = new List<Item> {novela, komika, MA, MT};
